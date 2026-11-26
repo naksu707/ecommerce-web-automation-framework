@@ -1,422 +1,190 @@
-# E-commerce Web Automation Framework
+<div align="center">
 
-Automated end-to-end testing framework for **Sauce Demo**, a web application designed for practicing and demonstrating software testing and test automation.
+# 🛒 E-commerce Web Automation Framework
 
-The project focuses exclusively on **QA automation**, applying professional testing practices to validate critical e-commerce workflows such as authentication, product management, shopping cart operations, and checkout.
+**End-to-end UI test automation for an online store, built with Selenium WebDriver and the Screenplay pattern**
 
----
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?style=flat-square&logo=selenium&logoColor=white)
+![Serenity BDD](https://img.shields.io/badge/Serenity_BDD-Screenplay-6A1B9A?style=flat-square)
+![Cucumber](https://img.shields.io/badge/Cucumber-Gherkin-23D96C?style=flat-square&logo=cucumber&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit-5-25A162?style=flat-square&logo=junit5&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-## Project Overview
+</div>
 
-This project was created to demonstrate the design and implementation of a maintainable **Web UI Test Automation Framework**.
-
-The framework automates critical user journeys through an e-commerce application and applies QA principles such as:
-
-* Test case design
-* Functional testing
-* Negative testing
-* Regression testing
-* End-to-end testing
-* Test data management
-* Page Object Model
-* Reusable automation components
-* Assertions
-* Automated reporting
-* Continuous Integration
-
-The goal is to create a scalable automation solution rather than a collection of independent test scripts.
+> [!NOTE]
+> **Status: in progress 🚧** · The scope and architecture are defined. Implementation starts with the framework core and authentication.
 
 ---
 
-## Objectives
+## 💡 About
 
-* Build a maintainable web automation framework.
-* Automate critical e-commerce user journeys.
-* Apply Page Object Model architecture.
-* Create reusable test components.
-* Implement reliable element locators.
-* Validate positive and negative scenarios.
-* Execute automated regression tests.
-* Generate test execution reports.
-* Integrate automated tests into CI/CD.
-* Demonstrate professional QA automation practices.
+A test automation framework for **[Sauce Demo (Swag Labs)](https://www.saucedemo.com/)**, a demo online store by Sauce Labs built for practicing test automation. It validates the main shopping journey: log in, browse and sort products, manage the cart and complete the checkout.
 
----
+> Sauce Demo is a public demo application. No real products, payments or personal data are involved.
 
-## Application Under Test
+**Why Screenplay?** Instead of Page Objects that mix locators and actions, Screenplay models tests around **actors** who perform **tasks** and ask **questions**. Tests read like business steps, and every piece can be reused:
 
-**Application:** Sauce Demo / Swag Labs
+```java
+customer.attemptsTo(
+        Login.as(STANDARD_USER),
+        AddToCart.theProduct("Sauce Labs Backpack"),
+        Checkout.withCustomer(aValidCustomer())
+);
+customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for your order!")));
+```
 
-The application provides an e-commerce environment with functionality for:
+**Design goals**
 
-* User authentication
-* Product browsing
-* Product details
-* Shopping cart
-* Checkout
-* Order confirmation
+- **Readable:** scenarios in Gherkin that a non-technical person can follow, backed by Screenplay code that reads the same way.
+- **Reusable:** small tasks (log in, add to cart, fill in the checkout) combine into complete journeys.
+- **Maintainable:** locators live in one place per screen (`ui` classes), separated from what the actor does.
+- **Easy to debug:** Serenity captures a screenshot for every step and builds a living-documentation report.
 
 ---
 
-## Testing Scope
+## 🧪 Test scope
 
-### Authentication
+| Area | Scenarios | Status |
+|---|---|---|
+| Authentication | Valid login, invalid credentials, locked-out user, empty username and password, logout | Planned |
+| Product catalog | Product list, product details, sorting by name and price (A–Z, Z–A, low–high, high–low) | Planned |
+| Shopping cart | Add and remove one or several products, cart badge, cart contents and prices | Planned |
+| Checkout | Required fields, order summary (subtotal, tax, total), successful order, cancel | Planned |
+| End-to-end | Complete purchase from login to order confirmation | Planned |
+| Special users | Behavior of the demo users with known issues (`problem_user`, `error_user`, `performance_glitch_user`, `visual_user`) | Planned |
 
-* Successful login.
-* Invalid credentials.
-* Locked user validation.
-* Empty username.
-* Empty password.
-* Logout.
+### Risk-based priorities
 
-### Products
+| Priority | Features |
+|---|---|
+| **Critical** | Login, add to cart, checkout, order confirmation |
+| **High** | Cart totals, checkout validation, product sorting, removing products |
+| **Medium** | Product details, navigation, logout, secondary negative scenarios |
 
-* Product catalog validation.
-* Product details validation.
-* Product sorting.
-* Add product to cart.
-* Remove product from cart.
-
-## Shopping Cart
-
-* Add a single product.
-* Add multiple products.
-* Remove products.
-* Validate cart contents.
-* Validate product prices.
-* Validate cart totals.
-
-### Checkout
-
-* Checkout with valid information.
-* Required field validation.
-* Invalid checkout information.
-* Order summary validation.
-* Successful checkout.
-* Order confirmation validation.
+Detailed test cases will be documented in `docs/test-cases.md`, and defects found in `docs/defects.md`.
 
 ---
 
-## QA Approach
+## 🛠️ Tech stack
 
-The automation suite follows a risk-based approach, prioritizing critical business flows.
-
-### Priority 1 — Critical
-
-* Login.
-* Add product to cart.
-* Checkout.
-* Successful order.
-
-### Priority 2 — High
-
-* Product sorting.
-* Product removal.
-* Cart validation.
-* Checkout validations.
-
-### Priority 3 — Medium
-
-* Product details.
-* Secondary navigation scenarios.
-* Additional negative scenarios.
+| Purpose | Tool |
+|---|---|
+| Language | Java 17 |
+| Browser automation | Selenium WebDriver 4 |
+| Test design pattern | Screenplay (Serenity BDD) |
+| BDD scenarios | Cucumber (Gherkin) |
+| Test runner | JUnit 5 Platform |
+| Build | Maven |
+| Reporting | Serenity BDD living-documentation report |
+| CI/CD | GitHub Actions |
+| IDE | IntelliJ IDEA |
 
 ---
 
-## Framework Architecture
-
-The framework follows a layered architecture to separate test logic from application interaction.
+## 🏗️ Architecture
 
 ```text
-┌───────────────────────────────┐
-│          Test Cases           │
-│            JUnit              │
-└───────────────┬───────────────┘
-                │
-                ▼
-┌───────────────────────────────┐
-│        Page Objects            │
-│      Page Interactions         │
-└───────────────┬───────────────┘
-                │
-                ▼
-┌───────────────────────────────┐
-│      Automation Utilities      │
-│  Driver / Browser / Waits      │
-│  Test Data / Assertions        │
-└───────────────┬───────────────┘
-                │
-                ▼
-┌───────────────────────────────┐
-│          Playwright            │
-└───────────────┬───────────────┘
-                │
-                ▼
-┌───────────────────────────────┐
-│          Sauce Demo            │
-└───────────────────────────────┘
+src/test
+├── java/saucedemo
+│   ├── tasks/          What the actor does: Login, AddToCart, RemoveFromCart, SortProducts, Checkout
+│   ├── interactions/   Small reusable actions used by tasks
+│   ├── questions/      What the actor checks: CartBadge, CartItems, OrderTotal, ErrorMessage
+│   ├── ui/             Locators (Targets) for each screen: LoginPage, ProductsPage, CartPage, CheckoutPage
+│   ├── models/         Test data: User, Customer, Product
+│   ├── stepdefinitions/ Cucumber steps that connect Gherkin to the actor
+│   └── runners/        Cucumber runners by feature or tag
+└── resources
+    ├── features/       Gherkin scenarios: login, products, cart, checkout, purchase
+    ├── serenity.conf   Base URL, browser and WebDriver settings
+    └── junit-platform.properties
 ```
 
----
-
-## Technology Stack
-
-| Technology        | Purpose                         |
-| ----------------- | ------------------------------- |
-| Java              | Programming language            |
-| Playwright        | Web automation                  |
-| JUnit             | Test execution                  |
-| Maven             | Dependency and build management |
-| Page Object Model | Framework architecture          |
-| Git               | Version control                 |
-| GitHub            | Repository and collaboration    |
-| GitHub Actions    | CI/CD                           |
-| Allure            | Test reporting                  |
-
----
-
-## Automated Test Flow
-
-The main end-to-end scenario follows this flow:
+**How a scenario runs:**
 
 ```text
-Open Application
-       ↓
-Login
-       ↓
-Validate Products
-       ↓
-Select Product
-       ↓
-Add to Cart
-       ↓
-Open Cart
-       ↓
-Validate Cart
-       ↓
-Checkout
-       ↓
-Enter Customer Information
-       ↓
-Validate Order Summary
-       ↓
-Complete Order
-       ↓
-Validate Confirmation
+Feature file (Gherkin)
+      ↓
+Step definitions
+      ↓
+Actor ──performs──▶ Tasks ──use──▶ Interactions ──find──▶ Targets (ui)
+  │
+  └──asks──▶ Questions ──▶ Assertions
+      ↓
+Serenity report (steps, screenshots, results)
 ```
 
 ---
 
-## Automation Design Principles
+## ✍️ Example scenario
 
-The framework follows several principles to improve maintainability and reliability.
+```gherkin
+Feature: Checkout
 
-### Page Object Model
-
-Application pages are represented as independent classes containing their elements and interactions.
-
-```text
-LoginPage
-ProductsPage
-ProductDetailsPage
-CartPage
-CheckoutPage
-OrderConfirmationPage
-```
-
-### Reusable Components
-
-Common functionality is centralized to avoid duplicated automation code.
-
-Examples:
-
-* Browser initialization.
-* Navigation.
-* Explicit waiting.
-* Element interaction.
-* Assertions.
-* Screenshots.
-* Test data loading.
-
-### Reliable Locators
-
-The framework prioritizes stable selectors and avoids fragile locators whenever possible.
-
-### Independent Tests
-
-Each test should be executable independently whenever possible to reduce test coupling.
-
----
-
-## Test Types
-
-The project includes different testing categories:
-
-### Functional Testing
-
-Validates that application functionality behaves according to expected requirements.
-
-### Negative Testing
-
-Validates how the application behaves with invalid or unexpected input.
-
-### Regression Testing
-
-Ensures previously implemented functionality continues to work after changes.
-
-### Smoke Testing
-
-A small suite covering the most critical functionality.
-
-### End-to-End Testing
-
-Validates complete business workflows from authentication to successful order completion.
-
----
-
-## Test Reporting
-
-Automated executions will generate reports containing:
-
-* Test status.
-* Execution time.
-* Failed scenarios.
-* Error information.
-* Screenshots.
-* Execution history.
-
-Allure will be used to provide a visual representation of test results.
-
----
-
-## CI/CD Integration
-
-The automation suite will be integrated with **GitHub Actions**.
-
-The pipeline will execute automatically when changes are pushed or pull requests are created.
-
-```text
-Developer Push
-      ↓
-GitHub Repository
-      ↓
-GitHub Actions
-      ↓
-Build Project
-      ↓
-Run Automated Tests
-      ↓
-Generate Report
-      ↓
-Publish Results
+  Scenario: A customer buys a product
+    Given Maria has logged in as a standard user
+    When she adds the "Sauce Labs Backpack" to the cart
+    And she checks out with valid personal details
+    Then she should see the message "Thank you for your order!"
 ```
 
 ---
 
-## Execution
+## ▶️ Run the tests
 
-### Prerequisites
-
-Install:
-
-* Java
-* Maven
-* Git
-
-Playwright dependencies will be configured through the project.
-
-### Clone Repository
+**Requirements:** Java 17+, Maven 3.9+ and Chrome or Firefox. Selenium Manager downloads the browser driver automatically.
 
 ```bash
-git clone <repository-url>
-cd ecommerce-web-automation-framework
+# All scenarios
+mvn clean verify
+
+# Only one tag
+mvn clean verify -Dcucumber.filter.tags="@smoke"
+
+# Another browser
+mvn clean verify -Dwebdriver.driver=firefox
+
+# Watch the browser (headless is the default in CI)
+mvn clean verify -Dheadless.mode=false
 ```
 
-### Install Dependencies
-
-```bash
-mvn clean install
-```
-
-### Run Tests
-
-```bash
-mvn test
-```
-
-### Run a Specific Test
-
-```bash
-mvn test -Dtest=LoginTest
-```
+The report is generated at `target/site/serenity/index.html`.
 
 ---
 
-## Test Documentation
+## ⚙️ CI/CD
 
-The project documentation will include:
-
-* Test Plan
-* Test Strategy
-* Test Cases
-* Test Data
-* Automation Architecture
-* Traceability Matrix
-* Defect Documentation
-* Test Evidence
-* Regression Suite
-* CI/CD Documentation
+GitHub Actions will run the suite on every push and pull request to `main` and publish the Serenity report as an artifact.
 
 ---
 
-## Future Improvements
+## 🗺️ Roadmap
 
-Planned improvements include:
-
-* Parallel test execution.
-* Cross-browser testing.
-* Data-driven testing.
-* Advanced test fixtures.
-* API test integration.
-* Docker execution.
-* Advanced Allure reporting.
-* Test execution history.
-* Automated screenshots and videos on failure.
-* Expanded CI/CD pipeline.
-* Integration with test management tools.
+- [ ] Framework core: Serenity BDD, Screenplay, Cucumber, configuration and report
+- [ ] Authentication: login, locked-out user, validation messages and logout
+- [ ] Product catalog: list, details and sorting
+- [ ] Shopping cart: add, remove, badge and contents
+- [ ] Checkout: validation, order summary and confirmation
+- [ ] End-to-end purchase journey
+- [ ] Special demo users and defect documentation
+- [ ] CI with GitHub Actions and the Serenity report
+- [ ] Cross-browser runs (Chrome, Firefox, Edge)
+- [ ] Data-driven scenarios with Scenario Outlines
+- [ ] Test strategy, test plan and test cases documents
 
 ---
 
-## Portfolio Goals
+## ⚠️ Known limitations
 
-This project demonstrates practical experience in:
-
-* Web test automation.
-* Playwright.
-* Java.
-* JUnit.
-* Page Object Model.
-* End-to-end testing.
-* Functional testing.
-* Regression testing.
-* Negative testing.
-* Test architecture.
-* CI/CD.
-* Automated reporting.
-* QA engineering practices.
-
-The project is designed to demonstrate the ability to build a **professional and maintainable automation framework**, rather than simply creating individual automated test cases.
+- Sauce Demo has no API, so this project covers the UI only.
+- The demo users and their password are public and shown on the login page; they are test data, not real credentials.
 
 ---
 
-## Project Status
+<div align="center">
 
-**Status:** In Development
+Made by 💜 **[Maria Jose Ospina](https://github.com/naksu707)** 💜
 
-The framework is being developed incrementally, starting with the core authentication and e-commerce workflows and progressively expanding the automated regression suite and CI/CD capabilities.
-
----
-
-## License
-
-This project is intended for educational and portfolio purposes.
+</div>
