@@ -1,0 +1,10 @@
+# Build output and reports
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store

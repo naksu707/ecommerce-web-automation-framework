@@ -15,7 +15,7 @@
 </div>
 
 > [!NOTE]
-> **Status: in progress 🚧** · The scope and architecture are defined. Implementation starts with the framework core and authentication.
+> **Status: in progress 🚧** · Phase 1: framework core (Serenity BDD, Screenplay, Cucumber, CI) and authentication.
 
 ---
 
@@ -49,7 +49,7 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 
 | Area | Scenarios | Status |
 |---|---|---|
-| Authentication | Valid login, invalid credentials, locked-out user, empty username and password, logout | Planned |
+| Authentication | Valid login for every demo user, invalid credentials, locked-out user, empty fields, logout, protected pages | In progress |
 | Product catalog | Product list, product details, sorting by name and price (A–Z, Z–A, low–high, high–low) | Planned |
 | Shopping cart | Add and remove one or several products, cart badge, cart contents and prices | Planned |
 | Checkout | Required fields, order summary (subtotal, tax, total), successful order, cancel | Planned |
@@ -64,7 +64,7 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 | **High** | Cart totals, checkout validation, product sorting, removing products |
 | **Medium** | Product details, navigation, logout, secondary negative scenarios |
 
-Detailed test cases will be documented in `docs/test-cases.md`, and defects found in `docs/defects.md`.
+Detailed test cases and their scenarios: **[docs/test-cases.md](docs/test-cases.md)**. Defects found will be documented in `docs/defects.md`.
 
 ---
 
@@ -89,17 +89,18 @@ Detailed test cases will be documented in `docs/test-cases.md`, and defects foun
 ```text
 src/test
 ├── java/saucedemo
-│   ├── tasks/          What the actor does: Login, AddToCart, RemoveFromCart, SortProducts, Checkout
-│   ├── interactions/   Small reusable actions used by tasks
-│   ├── questions/      What the actor checks: CartBadge, CartItems, OrderTotal, ErrorMessage
-│   ├── ui/             Locators (Targets) for each screen: LoginPage, ProductsPage, CartPage, CheckoutPage
-│   ├── models/         Test data: User, Customer, Product
+│   ├── tasks/          What the actor does: OpenTheStore, Login, Logout (next: AddToCart, Checkout…)
+│   ├── interactions/   Small reusable actions used by tasks (added when needed)
+│   ├── questions/      What the actor checks: CurrentPage, LoginError (next: CartBadge, OrderTotal…)
+│   ├── ui/             Locators (Targets) for each screen: LoginPage, InventoryPage, NavigationMenu
+│   ├── models/         Test data: DemoUser (next: Customer, Product)
 │   ├── stepdefinitions/ Cucumber steps that connect Gherkin to the actor
-│   └── runners/        Cucumber runners by feature or tag
+│   └── runners/        CucumberTestSuite (JUnit Platform)
 └── resources
-    ├── features/       Gherkin scenarios: login, products, cart, checkout, purchase
-    ├── serenity.conf   Base URL, browser and WebDriver settings
-    └── junit-platform.properties
+    ├── features/       Gherkin scenarios by area: authentication (next: products, cart, checkout)
+    ├── serenity.conf   Browser, screenshots and WebDriver settings
+    ├── junit-platform.properties   Parallel execution of scenarios
+    └── logback-test.xml
 ```
 
 **How a scenario runs:**
@@ -140,7 +141,7 @@ Feature: Checkout
 # All scenarios
 mvn clean verify
 
-# Only one tag
+# Only one tag: @smoke, @critical, @high, @authentication
 mvn clean verify -Dcucumber.filter.tags="@smoke"
 
 # Another browser
@@ -156,7 +157,7 @@ The report is generated at `target/site/serenity/index.html`.
 
 ## ⚙️ CI/CD
 
-GitHub Actions will run the suite on every push and pull request to `main` and publish the Serenity report as an artifact.
+GitHub Actions runs the suite on every push and pull request to `main` (headless Chrome), and can be started manually with a Cucumber tag expression. The Serenity report is uploaded as the `serenity-report` artifact.
 
 ---
 
