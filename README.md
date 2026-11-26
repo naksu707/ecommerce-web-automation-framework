@@ -15,7 +15,7 @@
 </div>
 
 > [!NOTE]
-> **Status: in progress 🚧** · Phase 1 (framework core and authentication), Phase 2 (product catalog and sorting) and Phase 3 (shopping cart) are complete. Next: checkout.
+> **Status: in progress 🚧** · The core shopping journey is complete: authentication, catalog and sorting, shopping cart and checkout. Next: cross-browser runs and the test strategy and plan.
 
 ---
 
@@ -52,8 +52,8 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 | Authentication | Valid login for every demo user, invalid credentials, locked-out user, empty fields, logout, protected pages | Done |
 | Product catalog | Products and prices, product details, images, sorting by name and price (A–Z, Z–A, low–high, high–low) | Done |
 | Shopping cart | Add and remove products (catalog and cart page), badge, contents and prices, continue shopping, reset app state, cart after logout | Done |
-| Checkout | Required fields, order summary (subtotal, tax, total), successful order, cancel | Planned |
-| End-to-end | Complete purchase from login to order confirmation | Planned |
+| Checkout | Required fields, spaces-only details, order summary (item total, 8% tax, total), cancel, successful order, back home | Done |
+| End-to-end | Complete purchase from login to order confirmation | Done |
 | Special users | Catalog with the demo users that have known issues (`problem_user`, `error_user`, `visual_user`), tagged `@known-defect` | Done for the catalog |
 
 ### Risk-based priorities
@@ -73,16 +73,20 @@ Detailed test cases and their scenarios: **[docs/test-cases.md](docs/test-cases.
 | [BUG-010](docs/defects.md#bug-010--the-cart-of-one-customer-is-shown-to-the-next-customer-on-the-same-browser) | **The cart of one customer is shown to the next customer** on the same browser | `standard_user` | **Critical** |
 | [BUG-003](docs/defects.md#bug-003--opening-a-product-shows-a-different-product) | **Opening a product shows a different product** | `problem_user` | **Critical** |
 | [BUG-005](docs/defects.md#bug-005--the-catalog-shows-wrong-prices) | **The catalog shows wrong prices** | `visual_user` | **Critical** |
+| [BUG-012](docs/defects.md#bug-012--problem_user-cannot-enter-the-last-name-at-checkout) | **The last name cannot be entered at checkout** | `problem_user` | **Critical** |
+| [BUG-013](docs/defects.md#bug-013--error_user-cannot-finish-the-order) | **The order cannot be finished** (JavaScript error) | `error_user` | **Critical** |
 | [BUG-006](docs/defects.md#bug-006--problem_user-cannot-add-some-products-to-the-cart) | **Some products cannot be added to the cart** | `problem_user` | **Critical** |
 | [BUG-008](docs/defects.md#bug-008--error_user-cannot-add-some-products-to-the-cart) | **Some products cannot be added to the cart** (JavaScript error) | `error_user` | **Critical** |
+| [BUG-015](docs/defects.md#bug-015--the-item-total-shows-floating-point-noise-instead-of-two-decimals) | **The item total shows $59.980000000000004 instead of $59.98** | `standard_user` | High |
 | [BUG-001](docs/defects.md#bug-001--sorting-does-not-change-the-order-of-the-products) | Sorting does not change the order of the products | `problem_user` | High |
 | [BUG-004](docs/defects.md#bug-004--sorting-shows-a-sorting-is-broken-alert) | Sorting shows a "Sorting is broken!" alert | `error_user` | High |
 | [BUG-007](docs/defects.md#bug-007--problem_user-cannot-remove-some-products-from-the-cart) | Some products cannot be removed from the cart | `problem_user` | High |
 | [BUG-009](docs/defects.md#bug-009--error_user-cannot-remove-some-products-from-the-cart) | Some products cannot be removed from the cart (JavaScript error) | `error_user` | High |
+| [BUG-014](docs/defects.md#bug-014--checkout-accepts-customer-details-made-only-of-spaces) | Checkout accepts customer details made only of spaces | `standard_user` | Medium |
 | [BUG-011](docs/defects.md#bug-011--after-reset-app-state-the-products-still-show-remove) | After "Reset App State", the products still show "Remove" | `standard_user` | Medium |
 | [BUG-002](docs/defects.md#bug-002--every-product-shows-the-same-broken-image) | Every product shows the same broken image | `problem_user` | Medium |
 
-Sauce Demo plants most of these defects on purpose in some demo users; **BUG-010 and BUG-011 happen with the standard user**. Each one has a scenario tagged `@known-defect`, skipped by default so the pipeline stays green. Full reports with steps and evidence: **[docs/defects.md](docs/defects.md)**.
+Sauce Demo plants most of these defects on purpose in some demo users; **BUG-010, BUG-011, BUG-014 and BUG-015 happen with the standard user**. Each one has a scenario tagged `@known-defect`, skipped by default so the pipeline stays green. Full reports with steps and evidence: **[docs/defects.md](docs/defects.md)**.
 
 ---
 
@@ -108,16 +112,18 @@ Sauce Demo plants most of these defects on purpose in some demo users; **BUG-010
 src/test
 ├── java/saucedemo
 │   ├── tasks/          What the actor does: OpenTheStore, Login, Logout, SortProducts, ViewProduct, AddToCart,
-│   │                   RemoveFromCart, Navigate (next: Checkout)
+│   │                   RemoveFromCart, Navigate, Checkout, CancelCheckout
 │   ├── interactions/   Small reusable actions used by tasks (added when needed)
-│   ├── questions/      What the actor checks: CurrentPage, LoginError, ProductList, ProductDetails, TheCart
+│   ├── questions/      What the actor checks: CurrentPage, LoginError, ProductList, ProductDetails, TheCart,
+│   │                   OrderSummary
 │   ├── ui/             Locators (Targets): LoginPage, InventoryPage, ProductDetailsPage, CartPage, Header,
-│   │                   ProductButtons, NavigationMenu
-│   ├── models/         Test data: DemoUser, SortOrder (next: Customer)
+│   │                   ProductButtons, NavigationMenu, CheckoutInformationPage, CheckoutOverviewPage,
+│   │                   CheckoutCompletePage
+│   ├── models/         Test data: DemoUser, SortOrder, Customer
 │   ├── stepdefinitions/ Cucumber steps that connect Gherkin to the actor
 │   └── runners/        CucumberTestSuite (JUnit Platform)
 └── resources
-    ├── features/       Gherkin scenarios by area: authentication, catalog, cart (next: checkout)
+    ├── features/       Gherkin scenarios by area: authentication, catalog, cart, checkout
     ├── serenity.conf   Browser, screenshots and WebDriver settings
     ├── junit-platform.properties   Parallel execution and default tag filter (not @known-defect)
     └── logback-test.xml
@@ -161,7 +167,7 @@ Feature: Checkout
 # All scenarios
 mvn clean verify
 
-# Only one tag: @smoke, @critical, @high, @authentication, @catalog, @sorting, @cart
+# Only one tag: @smoke, @critical, @high, @authentication, @catalog, @sorting, @cart, @checkout
 mvn clean verify -Dcucumber.filter.tags="@smoke"
 
 # Scenarios that expose known defects (skipped by default)
@@ -190,9 +196,9 @@ GitHub Actions runs the suite on every push and pull request to `main` (headless
 - [x] Authentication: login, locked-out user, validation messages, logout and protected pages
 - [x] Product catalog: list, details and sorting
 - [x] Shopping cart: add, remove, badge and contents
-- [ ] Checkout: validation, order summary and confirmation
-- [ ] End-to-end purchase journey
-- [ ] Special demo users and defect documentation
+- [x] Checkout: validation, order summary and confirmation
+- [x] End-to-end purchase journey
+- [x] Special demo users and defect documentation
 - [x] CI with GitHub Actions and the Serenity report
 - [ ] Cross-browser runs (Chrome, Firefox, Edge)
 - [ ] Data-driven scenarios with Scenario Outlines

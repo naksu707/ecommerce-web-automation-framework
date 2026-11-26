@@ -95,3 +95,30 @@ Feature file: `cart/cart-special-users.feature` · tag `@known-defect`, excluded
 | TC-CART-10 | `problem_user` can remove the Sauce Labs Backpack | High | Negative, known defect | problem_user can remove the Backpack from the cart · ❌ fails: [BUG-007](defects.md#bug-007--problem_user-cannot-remove-some-products-from-the-cart) |
 | TC-CART-11 | `error_user` can add the Sauce Labs Fleece Jacket | Critical | Negative, known defect | error_user can add the Fleece Jacket to the cart · ❌ fails: [BUG-008](defects.md#bug-008--error_user-cannot-add-some-products-to-the-cart) |
 | TC-CART-12 | `error_user` can remove the Sauce Labs Bike Light | High | Negative, known defect | error_user can remove the Bike Light from the cart · ❌ fails: [BUG-009](defects.md#bug-009--error_user-cannot-remove-some-products-from-the-cart) |
+
+## Checkout
+
+Feature file: `checkout/checkout.feature` · tax is 8% of the item total.
+
+| ID | Test case | Priority | Type | Scenario |
+|---|---|---|---|---|
+| TC-CHK-01 | Buying one product shows the right products and totals and ends with "Thank you for your order!" and an empty cart | Critical | Smoke, end-to-end | A customer buys one product |
+| TC-CHK-02 | With several products, the item total is the sum of the prices, the tax is 8% and the total adds up | Critical | Positive, calculation | The order totals add up for several products |
+| TC-CHK-03 | A missing first name shows "Error: First Name is required" | High | Negative, validation | Every customer detail is required: missing first name |
+| TC-CHK-04 | A missing last name shows "Error: Last Name is required" | High | Negative, validation | … missing last name |
+| TC-CHK-05 | A missing postal code shows "Error: Postal Code is required" | High | Negative, validation | … missing postal code |
+| TC-CHK-06 | An empty form shows the first-name error first | Medium | Negative, validation | … all fields missing |
+| TC-CHK-07 | Cancelling on the information step returns to the cart with its products | Medium | Positive, navigation | Cancelling on the information step returns to the cart with its products |
+| TC-CHK-08 | Cancelling on the overview returns to the products and keeps the cart | Medium | Positive, navigation | Cancelling on the overview returns to the products and keeps the cart |
+| TC-CHK-09 | "Back Home" after the order returns to the products with an empty cart | Medium | Positive, navigation | After the order, "Back Home" returns to the products with an empty cart |
+| TC-CHK-10 | Customer details made only of spaces are rejected | High | Negative, validation | Customer details made only of spaces are rejected · ❌ fails: [BUG-014](defects.md#bug-014--checkout-accepts-customer-details-made-only-of-spaces) |
+| TC-CHK-11 | The item total is shown with two decimals (Bike Light + Fleece Jacket = $59.98) | High | Positive, calculation | The item total is shown with two decimals · ❌ fails: [BUG-015](defects.md#bug-015--the-item-total-shows-floating-point-noise-instead-of-two-decimals) |
+
+## Checkout with special demo users (known defects)
+
+Feature file: `checkout/checkout-special-users.feature` · tag `@known-defect`, excluded from the default run.
+
+| ID | Test case | Priority | Type | Scenario |
+|---|---|---|---|---|
+| TC-CHK-12 | `problem_user` can enter the last name and reach the overview | Critical | Negative, known defect | problem_user can enter the last name · ❌ fails: [BUG-012](defects.md#bug-012--problem_user-cannot-enter-the-last-name-at-checkout) |
+| TC-CHK-13 | `error_user` can finish the order | Critical | Negative, known defect | error_user can finish the order · ❌ fails: [BUG-013](defects.md#bug-013--error_user-cannot-finish-the-order) |
