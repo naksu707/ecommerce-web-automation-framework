@@ -228,7 +228,7 @@ GitHub Actions runs the scenarios on every push and pull request to `main`, and 
 
 > [!NOTE]
 > **Project status: Completed ✅**
-> This repository is finished and is no longer being updated. All projects were last verified to work correctly as of **November 23, 2026**. Later changes to browsers, libraries or dependencies may affect how some projects run.
+> This repository is finished and is no longer being updated. All projects were last verified to work correctly as of **November 26, 2026**. Later changes to browsers, libraries or dependencies may affect how some projects run.
 
 <div align="center">
 
