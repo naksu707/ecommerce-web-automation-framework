@@ -69,3 +69,29 @@ Feature file: `catalog/special-users.feature` · tag `@known-defect`, excluded f
 | TC-CAT-10 | `problem_user` opens the product that was clicked | Critical | Negative, known defect | problem_user opens the product that was clicked · ❌ fails: [BUG-003](defects.md#bug-003--opening-a-product-shows-a-different-product) |
 | TC-SORT-05 | Sorting works for `error_user` | High | Negative, known defect | Sorting works for error_user · ❌ fails: [BUG-004](defects.md#bug-004--sorting-shows-a-sorting-is-broken-alert) |
 | TC-CAT-11 | `visual_user` sees the real prices | Critical | Negative, known defect | visual_user sees the real prices · ❌ fails: [BUG-005](defects.md#bug-005--the-catalog-shows-wrong-prices) |
+
+## Shopping cart
+
+Feature file: `cart/cart.feature`
+
+| ID | Test case | Priority | Type | Scenario |
+|---|---|---|---|---|
+| TC-CART-01 | Adding a product shows 1 on the cart badge and changes its button to "Remove" | Critical | Smoke, positive | Adding a product updates the cart badge and the button |
+| TC-CART-02 | The cart lists every product added, with its price and a quantity of 1 | Critical | Positive | The cart shows every product added, with its price |
+| TC-CART-03 | Removing a product from the products page updates the badge and the button | High | Positive | Removing a product from the products page |
+| TC-CART-04 | Removing a product from the cart page leaves only the other products | Critical | Positive | Removing a product from the cart page |
+| TC-CART-05 | The cart keeps its products after "Continue Shopping" | High | Positive, navigation | The cart keeps its products while the customer keeps shopping |
+| TC-CART-06 | A new customer starts with an empty cart and no badge | Medium | Positive | A new customer starts with an empty cart |
+| TC-CART-07 | "Reset App State" empties the cart and restores the "Add to cart" buttons | High | Positive | Resetting the app state empties the cart and restores the buttons · ❌ fails: [BUG-011](defects.md#bug-011--after-reset-app-state-the-products-still-show-remove) |
+| TC-CART-08 | After logging out, the next customer on the same browser does not see the previous cart | Critical | Negative, privacy | The cart of one customer is not shown to the next customer on the same browser · ❌ fails: [BUG-010](defects.md#bug-010--the-cart-of-one-customer-is-shown-to-the-next-customer-on-the-same-browser) |
+
+## Cart with special demo users (known defects)
+
+Feature file: `cart/cart-special-users.feature` · tag `@known-defect`, excluded from the default run.
+
+| ID | Test case | Priority | Type | Scenario |
+|---|---|---|---|---|
+| TC-CART-09 | `problem_user` can add the Sauce Labs Bolt T-Shirt | Critical | Negative, known defect | problem_user can add the Bolt T-Shirt to the cart · ❌ fails: [BUG-006](defects.md#bug-006--problem_user-cannot-add-some-products-to-the-cart) |
+| TC-CART-10 | `problem_user` can remove the Sauce Labs Backpack | High | Negative, known defect | problem_user can remove the Backpack from the cart · ❌ fails: [BUG-007](defects.md#bug-007--problem_user-cannot-remove-some-products-from-the-cart) |
+| TC-CART-11 | `error_user` can add the Sauce Labs Fleece Jacket | Critical | Negative, known defect | error_user can add the Fleece Jacket to the cart · ❌ fails: [BUG-008](defects.md#bug-008--error_user-cannot-add-some-products-to-the-cart) |
+| TC-CART-12 | `error_user` can remove the Sauce Labs Bike Light | High | Negative, known defect | error_user can remove the Bike Light from the cart · ❌ fails: [BUG-009](defects.md#bug-009--error_user-cannot-remove-some-products-from-the-cart) |
