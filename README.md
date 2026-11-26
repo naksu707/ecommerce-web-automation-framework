@@ -15,7 +15,7 @@
 </div>
 
 > [!NOTE]
-> **Status: complete ✅** · The whole shopping journey is automated (authentication, catalog and sorting, cart, checkout), runs on Chrome, Firefox and Edge in CI, and is documented with a test strategy, test plan, test cases and defect reports.
+> **Status: complete ✅** · The whole shopping journey is automated (authentication, catalog and sorting, cart, checkout), runs on Chrome and Firefox in CI, and is documented with a test strategy, test plan, test cases and defect reports.
 
 ---
 
@@ -101,7 +101,7 @@ Sauce Demo plants most of these defects on purpose in some demo users; **BUG-010
 | Test runner | JUnit 5 Platform |
 | Build | Maven |
 | Reporting | Serenity BDD living-documentation report |
-| CI/CD | GitHub Actions (Chrome, Firefox and Edge matrix) |
+| CI/CD | GitHub Actions (Chrome and Firefox matrix) |
 | IDE | IntelliJ IDEA |
 
 ---
@@ -175,7 +175,7 @@ mvn clean verify -Dcucumber.filter.tags="@smoke"
 mvn clean verify -Dcucumber.filter.tags="@known-defect"
 
 # Another browser
-mvn clean verify -Dwebdriver.driver=firefox   # or edge
+mvn clean verify -Dwebdriver.driver=firefox
 
 # Watch the browser (headless is the default in CI)
 mvn clean verify -Dheadless.mode=false
@@ -189,7 +189,7 @@ The report is generated at `target/site/serenity/index.html`.
 
 GitHub Actions runs the scenarios on every push and pull request to `main`, and can be started manually with a Cucumber tag expression.
 
-- **Cross-browser matrix:** three parallel jobs, one per browser: **Chrome, Firefox and Edge**, all headless. A failure in one browser does not cancel the others.
+- **Cross-browser matrix:** two parallel jobs, one per browser: **Chrome and Firefox**, both headless. A failure in one browser does not cancel the others.
 - **Reports:** a Serenity report per browser, uploaded as the `serenity-report-<browser>` artifact.
 - **Known defects:** scenarios tagged `@known-defect` are skipped, so the pipeline stays green while the defects stay documented.
 
@@ -205,7 +205,8 @@ GitHub Actions runs the scenarios on every push and pull request to `main`, and 
 - [x] End-to-end purchase journey
 - [x] Special demo users and defect documentation
 - [x] CI with GitHub Actions and the Serenity report
-- [x] Cross-browser runs in CI (Chrome, Firefox, Edge)
+- [x] Cross-browser runs in CI (Chrome and Firefox)
+- [ ] Edge in the CI matrix: the browser does not start on the CI runner yet
 - [x] Data-driven scenarios: Scenario Outlines and a catalog data file (`data/products.csv`)
 - [x] [Test strategy](docs/test-strategy.md), [test plan](docs/test-plan.md) and [test cases](docs/test-cases.md)
 

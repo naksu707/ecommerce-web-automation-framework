@@ -54,8 +54,8 @@ Sauce Demo has no public API, so testing is done **end to end through the browse
 | Item | Value |
 |---|---|
 | Application | Public site, https://www.saucedemo.com/ |
-| Local runs | Chrome by default; `-Dwebdriver.driver=firefox` or `edge` |
-| CI | GitHub Actions, Ubuntu, headless **Chrome, Firefox and Edge** in parallel jobs |
+| Local runs | Chrome by default; `-Dwebdriver.driver=firefox` |
+| CI | GitHub Actions, Ubuntu, headless **Chrome and Firefox** in parallel jobs |
 
 ## 7. Tools
 
@@ -84,7 +84,7 @@ Sauce Demo has no public API, so testing is done **end to end through the browse
 **Entry:** the site answers, the demo users can log in and the project compiles.
 
 **Exit:**
-- Every scenario outside `@known-defect` passes in CI on Chrome, Firefox and Edge.
+- Every scenario outside `@known-defect` passes in CI on Chrome and Firefox.
 - Every failing check is either fixed in the scenarios or documented as a defect with a `@known-defect` scenario.
 - Test cases, defects and the README are up to date.
 
