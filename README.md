@@ -15,7 +15,7 @@
 </div>
 
 > [!NOTE]
-> **Status: complete ✅** · The whole shopping journey is automated (authentication, catalog and sorting, cart, checkout), runs on Chrome and Firefox in CI, and is documented with a test strategy, test plan, test cases and defect reports.
+> **Status: complete ✅** · The whole shopping journey is automated (authentication, catalog and sorting, cart, checkout), runs on Chrome, Firefox and Edge in CI, and is documented with a test strategy, test plan, test cases and defect reports.
 
 ---
 
@@ -28,12 +28,12 @@ A test automation framework for **[Sauce Demo (Swag Labs)](https://www.saucedemo
 **Why Screenplay?** Instead of Page Objects that mix locators and actions, Screenplay models tests around **actors** who perform **tasks** and ask **questions**. Tests read like business steps, and every piece can be reused:
 
 ```java
-customer.attemptsTo(
-        Login.as(STANDARD_USER),
-        AddToCart.theProduct("Sauce Labs Backpack"),
-        Checkout.withCustomer(aValidCustomer())
+maria.attemptsTo(
+        OpenTheStore.loginPage(),
+        Login.as(DemoUser.STANDARD),
+        Checkout.purchaseOf(List.of("Sauce Labs Backpack"), Customer.aValidCustomer()),
+        Ensure.that(OrderSummary.confirmation()).isEqualTo("Thank you for your order!")
 );
-customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for your order!")));
 ```
 
 **Design goals**
@@ -54,7 +54,7 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 | Shopping cart | Add and remove products (catalog and cart page), badge, contents and prices, continue shopping, reset app state, cart after logout | Done |
 | Checkout | Required fields, spaces-only details, order summary (item total, 8% tax, total), cancel, successful order, back home | Done |
 | End-to-end | Complete purchase from login to order confirmation | Done |
-| Special users | Catalog with the demo users that have known issues (`problem_user`, `error_user`, `visual_user`), tagged `@known-defect` | Done for the catalog |
+| Special users | Catalog, cart and checkout with the demo users that have known issues (`problem_user`, `error_user`, `visual_user`), tagged `@known-defect` | Done |
 
 ### Risk-based priorities
 
@@ -101,7 +101,7 @@ Sauce Demo plants most of these defects on purpose in some demo users; **BUG-010
 | Test runner | JUnit 5 Platform |
 | Build | Maven |
 | Reporting | Serenity BDD living-documentation report |
-| CI/CD | GitHub Actions (Chrome and Firefox matrix) |
+| CI/CD | GitHub Actions (Chrome, Firefox and Edge matrix) |
 | IDE | IntelliJ IDEA |
 
 ---
@@ -113,7 +113,6 @@ src/test
 ├── java/saucedemo
 │   ├── tasks/          What the actor does: OpenTheStore, Login, Logout, SortProducts, ViewProduct, AddToCart,
 │   │                   RemoveFromCart, Navigate, Checkout, CancelCheckout
-│   ├── interactions/   Small reusable actions used by tasks (added when needed)
 │   ├── questions/      What the actor checks: CurrentPage, LoginError, ProductList, ProductDetails, TheCart,
 │   │                   OrderSummary
 │   ├── ui/             Locators (Targets): LoginPage, InventoryPage, ProductDetailsPage, CartPage, Header,
@@ -137,7 +136,7 @@ Feature file (Gherkin)
       ↓
 Step definitions
       ↓
-Actor ──performs──▶ Tasks ──use──▶ Interactions ──find──▶ Targets (ui)
+Actor ──performs──▶ Tasks ──use──▶ Serenity interactions (Click, Enter, SelectFromOptions) ──on──▶ Targets (ui)
   │
   └──asks──▶ Questions ──▶ Assertions
       ↓
@@ -148,21 +147,29 @@ Serenity report (steps, screenshots, results)
 
 ## ✍️ Example scenario
 
-```gherkin
-Feature: Checkout
+From `checkout/checkout.feature`:
 
-  Scenario: A customer buys a product
-    Given Maria has logged in as a standard user
-    When she adds the "Sauce Labs Backpack" to the cart
-    And she checks out with valid personal details
-    Then she should see the message "Thank you for your order!"
+```gherkin
+@smoke @critical
+Scenario: A customer buys one product
+  Given she has these products in the cart:
+    | Sauce Labs Backpack |
+  When she starts the checkout
+  And she enters valid customer details
+  Then the order should list these products:
+    | name                |
+    | Sauce Labs Backpack |
+  And the order should show "Item total: $29.99", "Tax: $2.40" and "Total: $32.39"
+  When she finishes the order
+  Then she should see the order confirmation "Thank you for your order!"
+  And the cart badge should not be shown
 ```
 
 ---
 
 ## ▶️ Run the tests
 
-**Requirements:** Java 17+, Maven 3.9+ and Chrome or Firefox. Selenium Manager downloads the browser driver automatically.
+**Requirements:** Java 17+, Maven 3.9+ and Chrome, Firefox or Edge. Selenium Manager downloads the browser driver automatically.
 
 ```bash
 # All scenarios
@@ -176,6 +183,7 @@ mvn clean verify -Dcucumber.filter.tags="@known-defect"
 
 # Another browser
 mvn clean verify -Dwebdriver.driver=firefox
+mvn clean verify -Dwebdriver.driver=edge -Denvironment=edge
 
 # Watch the browser (headless is the default in CI)
 mvn clean verify -Dheadless.mode=false
@@ -189,7 +197,7 @@ The report is generated at `target/site/serenity/index.html`.
 
 GitHub Actions runs the scenarios on every push and pull request to `main`, and can be started manually with a Cucumber tag expression.
 
-- **Cross-browser matrix:** two parallel jobs, one per browser: **Chrome and Firefox**, both headless. A failure in one browser does not cancel the others.
+- **Cross-browser matrix:** three parallel jobs, one per browser: **Chrome, Firefox and Edge**, all headless. A failure in one browser does not cancel the others.
 - **Reports:** a Serenity report per browser, uploaded as the `serenity-report-<browser>` artifact.
 - **Known defects:** scenarios tagged `@known-defect` are skipped, so the pipeline stays green while the defects stay documented.
 
@@ -205,8 +213,7 @@ GitHub Actions runs the scenarios on every push and pull request to `main`, and 
 - [x] End-to-end purchase journey
 - [x] Special demo users and defect documentation
 - [x] CI with GitHub Actions and the Serenity report
-- [x] Cross-browser runs in CI (Chrome and Firefox)
-- [ ] Edge in the CI matrix: the browser does not start on the CI runner yet
+- [x] Cross-browser runs in CI (Chrome, Firefox and Edge)
 - [x] Data-driven scenarios: Scenario Outlines and a catalog data file (`data/products.csv`)
 - [x] [Test strategy](docs/test-strategy.md), [test plan](docs/test-plan.md) and [test cases](docs/test-cases.md)
 
@@ -219,7 +226,13 @@ GitHub Actions runs the scenarios on every push and pull request to `main`, and 
 
 ---
 
+> [!NOTE]
+> **Project status: Completed ✅**
+> This repository is finished and is no longer being updated. All projects were last verified to work correctly as of **November 23, 2026**. Later changes to browsers, libraries or dependencies may affect how some projects run.
+
 <div align="center">
+
+---
 
 Made by 💜 **[Maria Jose Ospina](https://github.com/naksu707)** 💜
 

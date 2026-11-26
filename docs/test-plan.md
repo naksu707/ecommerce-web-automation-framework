@@ -39,7 +39,7 @@ Testing follows the [test strategy](test-strategy.md): Gherkin scenarios automat
 | Item | Value |
 |---|---|
 | Application | https://www.saucedemo.com/ |
-| Browsers in CI | Chrome and Firefox (headless, one job each); Edge is planned |
+| Browsers in CI | Chrome, Firefox and Edge (headless, one job each) |
 | Runner | GitHub Actions, `ubuntu-latest` |
 | Java | 17 (Temurin) |
 
@@ -51,7 +51,7 @@ Testing follows the [test strategy](test-strategy.md): Gherkin scenarios automat
 | Phase 2 | Product catalog, details and sorting | ✅ Done |
 | Phase 3 | Shopping cart | ✅ Done |
 | Phase 4 | Checkout and end-to-end purchase | ✅ Done |
-| Phase 5 | Cross-browser CI, catalog test data file, strategy and plan | ✅ Done |
+| Phase 5 | Cross-browser CI (Chrome, Firefox, Edge), catalog test data file, strategy and plan | ✅ Done |
 
 ## 5. Deliverables
 
@@ -75,8 +75,8 @@ Testing follows the [test strategy](test-strategy.md): Gherkin scenarios automat
 | Risk | Impact | Mitigation |
 |---|---|---|
 | The public site changes its pages or data | Scenarios fail without a real defect | Locators use the store's `data-test` attributes; products and prices live in one data file |
-| Chrome shows a "change your password" pop-up after logging in with the public password | The pop-up blocks the page | Incognito mode and the password-leak detection is turned off in `serenity.conf` |
-| Browser differences | A scenario passes in one browser and fails in another | The CI matrix runs every scenario in Chrome and Firefox |
+| Chrome and Edge show a "change your password" pop-up after logging in with the public password | The pop-up blocks the page | Incognito/InPrivate and the password-leak detection is turned off in `serenity.conf` |
+| Browser differences | A scenario passes in one browser and fails in another | The CI matrix runs every scenario in Chrome, Firefox and Edge |
 | `performance_glitch_user` is slow on purpose | False timeouts | The login check waits up to 15 seconds |
 | Defects planted in the demo users | Red pipeline | Those scenarios are tagged `@known-defect` and skipped by default |
 

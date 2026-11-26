@@ -27,11 +27,11 @@ jobs:
     timeout-minutes: 30
 
     # The same scenarios run once per browser; a failure in one browser does not cancel the others.
-    # Chrome and Firefox come preinstalled on GitHub's Ubuntu runners.
+    # Chrome, Firefox and Edge come preinstalled on GitHub's Ubuntu runners.
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, firefox]
+        browser: [chrome, firefox, edge]
 
     steps:
       - name: Check out the code
@@ -48,9 +48,9 @@ jobs:
       - name: Run the scenarios in ${{ matrix.browser }}
         run: |
           if [ -n "${{ github.event.inputs.tags }}" ]; then
-            mvn -B clean verify -Dheadless.mode=true -Dwebdriver.driver=${{ matrix.browser }} -Dcucumber.filter.tags="${{ github.event.inputs.tags }}"
+            mvn -B clean verify -Dheadless.mode=true -Dwebdriver.driver=${{ matrix.browser }} -Denvironment=${{ matrix.browser }} -Dcucumber.filter.tags="${{ github.event.inputs.tags }}"
           else
-            mvn -B clean verify -Dheadless.mode=true -Dwebdriver.driver=${{ matrix.browser }}
+            mvn -B clean verify -Dheadless.mode=true -Dwebdriver.driver=${{ matrix.browser }} -Denvironment=${{ matrix.browser }}
           fi
 
       - name: Upload the Serenity report
