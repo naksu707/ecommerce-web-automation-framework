@@ -5,6 +5,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.ensure.Ensure;
+import saucedemo.models.Catalog;
 import saucedemo.models.SortOrder;
 import saucedemo.questions.ProductDetails;
 import saucedemo.questions.ProductList;
@@ -44,17 +45,17 @@ public class CatalogStepDefinitions {
         actor.attemptsTo(ViewProduct.backToProducts());
     }
 
-    @Then("{actor} should see these products and prices:")
-    public void shouldSeeTheseProducts(Actor actor, List<Map<String, String>> products) {
-        List<String> expectedNames = products.stream().map(row -> row.get("name")).sorted().collect(toList());
+    /** Compares the products page with the catalog file src/test/resources/data/products.csv. */
+    @Then("{actor} should see every product of the catalog with its price")
+    public void shouldSeeTheCatalog(Actor actor) {
+        Map<String, String> catalog = Catalog.pricesByName();
+        List<String> expectedNames = catalog.keySet().stream().sorted().collect(toList());
         List<String> shownNames = new ArrayList<>(actor.asksFor(ProductList.names()));
         shownNames.sort(Comparator.naturalOrder());
 
         actor.attemptsTo(Ensure.that(shownNames).isEqualTo(expectedNames));
-        for (Map<String, String> product : products) {
-            actor.attemptsTo(
-                    Ensure.that(ProductList.priceOf(product.get("name"))).isEqualTo("$" + product.get("price")));
-        }
+        catalog.forEach((name, price) ->
+                actor.attemptsTo(Ensure.that(ProductList.priceOf(name)).isEqualTo("$" + price)));
     }
 
     @Then("the products should be listed by {sortOrder}")

@@ -8,14 +8,7 @@ Feature: Product catalog
 
   @smoke @critical
   Scenario: The catalog shows every product with its price
-    Then she should see these products and prices:
-      | name                              | price |
-      | Sauce Labs Backpack               | 29.99 |
-      | Sauce Labs Bike Light             | 9.99  |
-      | Sauce Labs Bolt T-Shirt           | 15.99 |
-      | Sauce Labs Fleece Jacket          | 49.99 |
-      | Sauce Labs Onesie                 | 7.99  |
-      | Test.allTheThings() T-Shirt (Red) | 15.99 |
+    Then she should see every product of the catalog with its price
 
   @high
   Scenario: Products are listed by name from A to Z by default

@@ -22,8 +22,16 @@ concurrency:
 
 jobs:
   test:
+    name: Tests (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    # The same scenarios run once per browser; a failure in one browser does not cancel the others.
+    # Chrome, Firefox and Edge come preinstalled on GitHub's Ubuntu runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, edge]
 
     steps:
       - name: Check out the code
@@ -36,19 +44,19 @@ jobs:
           java-version: "17"
           cache: maven
 
-      # Chrome comes preinstalled on GitHub's Ubuntu runners; Selenium Manager downloads the matching driver
-      - name: Run the scenarios
+      # Selenium Manager downloads the driver that matches each browser
+      - name: Run the scenarios in ${{ matrix.browser }}
         run: |
           if [ -n "${{ github.event.inputs.tags }}" ]; then
-            mvn -B clean verify -Dheadless.mode=true -Dcucumber.filter.tags="${{ github.event.inputs.tags }}"
+            mvn -B clean verify -Dheadless.mode=true -Dwebdriver.driver=${{ matrix.browser }} -Dcucumber.filter.tags="${{ github.event.inputs.tags }}"
           else
-            mvn -B clean verify -Dheadless.mode=true
+            mvn -B clean verify -Dheadless.mode=true -Dwebdriver.driver=${{ matrix.browser }}
           fi
 
       - name: Upload the Serenity report
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: serenity-report
+          name: serenity-report-${{ matrix.browser }}
           path: target/site/serenity
           retention-days: 14

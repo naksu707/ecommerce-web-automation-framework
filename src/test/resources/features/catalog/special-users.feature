@@ -30,11 +30,4 @@ Feature: Catalog with the demo users that have known issues
   @BUG-005
   Scenario: visual_user sees the real prices
     Given Maria has logged in as "visual_user"
-    Then she should see these products and prices:
-      | name                              | price |
-      | Sauce Labs Backpack               | 29.99 |
-      | Sauce Labs Bike Light             | 9.99  |
-      | Sauce Labs Bolt T-Shirt           | 15.99 |
-      | Sauce Labs Fleece Jacket          | 49.99 |
-      | Sauce Labs Onesie                 | 7.99  |
-      | Test.allTheThings() T-Shirt (Red) | 15.99 |
+    Then she should see every product of the catalog with its price

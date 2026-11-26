@@ -15,7 +15,7 @@
 </div>
 
 > [!NOTE]
-> **Status: in progress 🚧** · The core shopping journey is complete: authentication, catalog and sorting, shopping cart and checkout. Next: cross-browser runs and the test strategy and plan.
+> **Status: complete ✅** · The whole shopping journey is automated (authentication, catalog and sorting, cart, checkout), runs on Chrome, Firefox and Edge in CI, and is documented with a test strategy, test plan, test cases and defect reports.
 
 ---
 
@@ -64,7 +64,7 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 | **High** | Cart totals, checkout validation, product sorting, removing products |
 | **Medium** | Product details, navigation, logout, secondary negative scenarios |
 
-Detailed test cases and their scenarios: **[docs/test-cases.md](docs/test-cases.md)**.
+📄 **Documentation:** [Test strategy](docs/test-strategy.md) · [Test plan](docs/test-plan.md) · [Test cases and traceability](docs/test-cases.md) · [Defect reports](docs/defects.md)
 
 ### 🐞 Defects found
 
@@ -101,7 +101,7 @@ Sauce Demo plants most of these defects on purpose in some demo users; **BUG-010
 | Test runner | JUnit 5 Platform |
 | Build | Maven |
 | Reporting | Serenity BDD living-documentation report |
-| CI/CD | GitHub Actions |
+| CI/CD | GitHub Actions (Chrome, Firefox and Edge matrix) |
 | IDE | IntelliJ IDEA |
 
 ---
@@ -125,6 +125,7 @@ src/test
 └── resources
     ├── features/       Gherkin scenarios by area: authentication, catalog, cart, checkout
     ├── serenity.conf   Browser, screenshots and WebDriver settings
+    ├── data/           products.csv: the catalog with its prices, the single source of truth for products
     ├── junit-platform.properties   Parallel execution and default tag filter (not @known-defect)
     └── logback-test.xml
 ```
@@ -174,7 +175,7 @@ mvn clean verify -Dcucumber.filter.tags="@smoke"
 mvn clean verify -Dcucumber.filter.tags="@known-defect"
 
 # Another browser
-mvn clean verify -Dwebdriver.driver=firefox
+mvn clean verify -Dwebdriver.driver=firefox   # or edge
 
 # Watch the browser (headless is the default in CI)
 mvn clean verify -Dheadless.mode=false
@@ -186,7 +187,11 @@ The report is generated at `target/site/serenity/index.html`.
 
 ## ⚙️ CI/CD
 
-GitHub Actions runs the suite on every push and pull request to `main` (headless Chrome), and can be started manually with a Cucumber tag expression. The Serenity report is uploaded as the `serenity-report` artifact.
+GitHub Actions runs the scenarios on every push and pull request to `main`, and can be started manually with a Cucumber tag expression.
+
+- **Cross-browser matrix:** three parallel jobs, one per browser: **Chrome, Firefox and Edge**, all headless. A failure in one browser does not cancel the others.
+- **Reports:** a Serenity report per browser, uploaded as the `serenity-report-<browser>` artifact.
+- **Known defects:** scenarios tagged `@known-defect` are skipped, so the pipeline stays green while the defects stay documented.
 
 ---
 
@@ -200,9 +205,9 @@ GitHub Actions runs the suite on every push and pull request to `main` (headless
 - [x] End-to-end purchase journey
 - [x] Special demo users and defect documentation
 - [x] CI with GitHub Actions and the Serenity report
-- [ ] Cross-browser runs (Chrome, Firefox, Edge)
-- [ ] Data-driven scenarios with Scenario Outlines
-- [ ] Test strategy, test plan and test cases documents
+- [x] Cross-browser runs in CI (Chrome, Firefox, Edge)
+- [x] Data-driven scenarios: Scenario Outlines and a catalog data file (`data/products.csv`)
+- [x] [Test strategy](docs/test-strategy.md), [test plan](docs/test-plan.md) and [test cases](docs/test-cases.md)
 
 ---
 
