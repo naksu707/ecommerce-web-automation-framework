@@ -15,7 +15,7 @@
 </div>
 
 > [!NOTE]
-> **Status: in progress 🚧** · Phase 1: framework core (Serenity BDD, Screenplay, Cucumber, CI) and authentication.
+> **Status: in progress 🚧** · Phase 1 (framework core and authentication) and Phase 2 (product catalog and sorting) are complete. Next: shopping cart.
 
 ---
 
@@ -49,12 +49,12 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 
 | Area | Scenarios | Status |
 |---|---|---|
-| Authentication | Valid login for every demo user, invalid credentials, locked-out user, empty fields, logout, protected pages | In progress |
-| Product catalog | Product list, product details, sorting by name and price (A–Z, Z–A, low–high, high–low) | Planned |
+| Authentication | Valid login for every demo user, invalid credentials, locked-out user, empty fields, logout, protected pages | Done |
+| Product catalog | Products and prices, product details, images, sorting by name and price (A–Z, Z–A, low–high, high–low) | Done |
 | Shopping cart | Add and remove one or several products, cart badge, cart contents and prices | Planned |
 | Checkout | Required fields, order summary (subtotal, tax, total), successful order, cancel | Planned |
 | End-to-end | Complete purchase from login to order confirmation | Planned |
-| Special users | Behavior of the demo users with known issues (`problem_user`, `error_user`, `performance_glitch_user`, `visual_user`) | Planned |
+| Special users | Catalog with the demo users that have known issues (`problem_user`, `error_user`, `visual_user`), tagged `@known-defect` | Done for the catalog |
 
 ### Risk-based priorities
 
@@ -64,7 +64,19 @@ customer.should(seeThat(TheOrder.confirmationMessage(), equalTo("Thank you for y
 | **High** | Cart totals, checkout validation, product sorting, removing products |
 | **Medium** | Product details, navigation, logout, secondary negative scenarios |
 
-Detailed test cases and their scenarios: **[docs/test-cases.md](docs/test-cases.md)**. Defects found will be documented in `docs/defects.md`.
+Detailed test cases and their scenarios: **[docs/test-cases.md](docs/test-cases.md)**.
+
+### 🐞 Defects found
+
+| ID | Defect | User | Severity |
+|---|---|---|---|
+| [BUG-003](docs/defects.md#bug-003--opening-a-product-shows-a-different-product) | **Opening a product shows a different product** | `problem_user` | **Critical** |
+| [BUG-005](docs/defects.md#bug-005--the-catalog-shows-wrong-prices) | **The catalog shows wrong prices** | `visual_user` | **Critical** |
+| [BUG-001](docs/defects.md#bug-001--sorting-does-not-change-the-order-of-the-products) | Sorting does not change the order of the products | `problem_user` | High |
+| [BUG-004](docs/defects.md#bug-004--sorting-shows-a-sorting-is-broken-alert) | Sorting shows a "Sorting is broken!" alert | `error_user` | High |
+| [BUG-002](docs/defects.md#bug-002--every-product-shows-the-same-broken-image) | Every product shows the same broken image | `problem_user` | Medium |
+
+Sauce Demo plants these defects on purpose in some demo users. Each one has a scenario tagged `@known-defect`, skipped by default so the pipeline stays green. Full reports with steps and evidence: **[docs/defects.md](docs/defects.md)**.
 
 ---
 
@@ -89,17 +101,17 @@ Detailed test cases and their scenarios: **[docs/test-cases.md](docs/test-cases.
 ```text
 src/test
 ├── java/saucedemo
-│   ├── tasks/          What the actor does: OpenTheStore, Login, Logout (next: AddToCart, Checkout…)
+│   ├── tasks/          What the actor does: OpenTheStore, Login, Logout, SortProducts, ViewProduct (next: AddToCart…)
 │   ├── interactions/   Small reusable actions used by tasks (added when needed)
-│   ├── questions/      What the actor checks: CurrentPage, LoginError (next: CartBadge, OrderTotal…)
-│   ├── ui/             Locators (Targets) for each screen: LoginPage, InventoryPage, NavigationMenu
-│   ├── models/         Test data: DemoUser (next: Customer, Product)
+│   ├── questions/      What the actor checks: CurrentPage, LoginError, ProductList, ProductDetails (next: CartBadge…)
+│   ├── ui/             Locators (Targets) for each screen: LoginPage, InventoryPage, ProductDetailsPage, NavigationMenu
+│   ├── models/         Test data: DemoUser, SortOrder (next: Customer)
 │   ├── stepdefinitions/ Cucumber steps that connect Gherkin to the actor
 │   └── runners/        CucumberTestSuite (JUnit Platform)
 └── resources
-    ├── features/       Gherkin scenarios by area: authentication (next: products, cart, checkout)
+    ├── features/       Gherkin scenarios by area: authentication, catalog (next: cart, checkout)
     ├── serenity.conf   Browser, screenshots and WebDriver settings
-    ├── junit-platform.properties   Parallel execution of scenarios
+    ├── junit-platform.properties   Parallel execution and default tag filter (not @known-defect)
     └── logback-test.xml
 ```
 
@@ -141,8 +153,11 @@ Feature: Checkout
 # All scenarios
 mvn clean verify
 
-# Only one tag: @smoke, @critical, @high, @authentication
+# Only one tag: @smoke, @critical, @high, @authentication, @catalog, @sorting
 mvn clean verify -Dcucumber.filter.tags="@smoke"
+
+# Scenarios that expose known defects (skipped by default)
+mvn clean verify -Dcucumber.filter.tags="@known-defect"
 
 # Another browser
 mvn clean verify -Dwebdriver.driver=firefox
@@ -163,14 +178,14 @@ GitHub Actions runs the suite on every push and pull request to `main` (headless
 
 ## 🗺️ Roadmap
 
-- [ ] Framework core: Serenity BDD, Screenplay, Cucumber, configuration and report
-- [ ] Authentication: login, locked-out user, validation messages and logout
-- [ ] Product catalog: list, details and sorting
+- [x] Framework core: Serenity BDD, Screenplay, Cucumber, configuration and report
+- [x] Authentication: login, locked-out user, validation messages, logout and protected pages
+- [x] Product catalog: list, details and sorting
 - [ ] Shopping cart: add, remove, badge and contents
 - [ ] Checkout: validation, order summary and confirmation
 - [ ] End-to-end purchase journey
 - [ ] Special demo users and defect documentation
-- [ ] CI with GitHub Actions and the Serenity report
+- [x] CI with GitHub Actions and the Serenity report
 - [ ] Cross-browser runs (Chrome, Firefox, Edge)
 - [ ] Data-driven scenarios with Scenario Outlines
 - [ ] Test strategy, test plan and test cases documents
