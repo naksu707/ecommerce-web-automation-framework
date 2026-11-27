@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛒 E-commerce Web Automation Framework
+# E-commerce Web Automation Framework
 
 **End-to-end UI test automation for an online store, built with Selenium WebDriver and the Screenplay pattern**
 
