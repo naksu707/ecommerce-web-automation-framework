@@ -4,13 +4,13 @@
 
 **End-to-end UI test automation for an online store, built with Selenium WebDriver and the Screenplay pattern**
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?style=flat-square&logo=selenium&logoColor=white)
-![Serenity BDD](https://img.shields.io/badge/Serenity_BDD-Screenplay-6A1B9A?style=flat-square)
-![Cucumber](https://img.shields.io/badge/Cucumber-Gherkin-23D96C?style=flat-square&logo=cucumber&logoColor=white)
-![JUnit 5](https://img.shields.io/badge/JUnit-5-25A162?style=flat-square&logo=junit5&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-F9B7D6?style=flat-square&labelColor=B8A4E3&logo=openjdk&logoColor=5B4688)
+![Selenium](https://img.shields.io/badge/Selenium-4-ADBEF7?style=flat-square&labelColor=B8A4E3&logo=selenium&logoColor=5B4688)
+![Serenity BDD](https://img.shields.io/badge/Serenity_BDD-Screenplay-A8DDF0?style=flat-square&labelColor=B8A4E3)
+![Cucumber](https://img.shields.io/badge/Cucumber-Gherkin-FBE3A9?style=flat-square&labelColor=B8A4E3&logo=cucumber&logoColor=5B4688)
+![JUnit 5](https://img.shields.io/badge/JUnit-5-F9C6B6?style=flat-square&labelColor=B8A4E3&logo=junit5&logoColor=5B4688)
+![Maven](https://img.shields.io/badge/Maven-D4B8F5?style=flat-square&logo=apachemaven&logoColor=5B4688)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-F9B7D6?style=flat-square&logo=githubactions&logoColor=5B4688)
 
 </div>
 
