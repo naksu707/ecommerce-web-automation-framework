@@ -219,7 +219,7 @@ GitHub Actions runs the scenarios on every push and pull request to `main`, and 
 
 ---
 
-## ⚠️ Known limitations
+## Known limitations
 
 - Sauce Demo has no API, so this project covers the UI only.
 - The demo users and their password are public and shown on the login page; they are test data, not real credentials.
